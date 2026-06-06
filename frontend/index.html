@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobShield</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <!-- Logo -->
+            <div class="navbar-logo">
+                <span class="logo-icon">🛡️</span>
+                <span class="logo-text">JobShield</span>
+            </div>
+
+            <!-- Navigation Links -->
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="#services" class="nav-link">Services</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+                <li class="nav-item" id="auth-nav-item">
+                    <button type="button" class="nav-button" onclick="window.location.href='login.html'">Login</button>
+                </li>
+                <!-- Dark Mode Toggle in Menu (Mobile Only) -->
+                <li class="nav-item nav-toggle-item">
+                    <div class="dark-mode-toggle-menu">
+                        <input type="checkbox" id="darkmode-checkbox-menu" class="checkbox">
+                        <label for="darkmode-checkbox-menu" class="checkbox-label">
+                        </label>
+                    </div>
+                </li>
+            </ul>
+
+            <!-- Dark Mode Toggle -->
+            <div class="dark-mode-toggle">
+                <input type="checkbox" id="darkmode-checkbox" class="checkbox">
+                <label for="darkmode-checkbox" class="checkbox-label">
+                    <span class="icon light-icon">☀️</span>
+                    <span class="icon dark-icon">🌙</span>
+                </label>
+            </div>
+
+            <!-- Hamburger Menu Button -->
+            <div class="hamburger-menu" id="hamburger-menu">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <section id="home" class="section">
+            <h1>Welcome to JobShield</h1>
+            <p>Detect fake job postings with confidence</p>
+
+            <!-- Login Required Section (Hidden when logged in) -->
+            <div id="login-required-section" class="login-required-container">
+                <div class="login-required-content">
+                    <div class="login-required-icon">🔐</div>
+                    <h2>Sign In to Continue</h2>
+                    <p>Please log in to your account to start analyzing job postings and protect yourself from fraud.
+                    </p>
+                    <div class="login-required-buttons">
+                        <a href="login.html" class="btn btn-secondary btn-lg">Sign In</a>
+                        <a href="register.html" class="btn btn-secondary btn-lg">Create Account</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Section (Hidden when not logged in) -->
+            <div id="form-section" class="input-container" style="display: none;">
+                <div class="input-header">
+                    <h2>Analyze a Job Posting</h2>
+                    <p>Paste job posting details to detect if it's genuine or fake</p>
+                </div>
+                <form id="prediction-form" class="prediction-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="title">Job Title *</label>
+                            <input type="text" id="title" class="form-input"
+                                placeholder="e.g., Senior Software Engineer" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="company">Company Name *</label>
+                            <input type="text" id="company" class="form-input" placeholder="e.g., Tech Corp Inc."
+                                required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="experience">Experience *</label>
+                            <input type="text" id="experience" class="form-input" placeholder="e.g., 0-5 years"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="salary">Salary *</label>
+                            <input type="text" id="salary" class="form-input" placeholder="e.g., $80k - $120k/year"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Job Description *</label>
+                        <textarea id="description" class="form-input" rows="6"
+                            placeholder="Paste the full job description here..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="requirements">Requirements</label>
+                        <textarea id="requirements" class="form-input" rows="4"
+                            placeholder="Paste the job requirements here..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg btn-block">Analyze Job Posting</button>
+                </form>
+            </div>
+
+            <!-- Result Section (Hidden by default) -->
+            <div id="result-section" class="result-section hidden">
+                <div class="result-container">
+                    <h2>Analysis Result</h2>
+
+                    <div class="result-header">
+                        <div class="status-badge" id="status-badge">
+                            <h3 id="status-text"></h3>
+                        </div>
+                        <div class="probability-display">
+                            <p class="probability-label">Confidence Level</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-fill"></div>
+                            </div>
+                            <p class="probability-value" id="probability-value">0%</p>
+                        </div>
+                    </div>
+
+                    <div class="keywords-section">
+                        <h3>Key Indicators</h3>
+                        <div class="keywords-list" id="keywords-list">
+                        </div>
+                    </div>
+
+                    <button id="close-result-btn" class="btn btn-secondary">Analyze Another</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section about-section">
+            <div class="container">
+                <h2>About JobShield</h2>
+                <p class="section-subtitle">Protecting job seekers from fraudulent postings</p>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>JobShield is an AI-powered system designed to detect fake job postings using machine learning
+                            and natural language processing techniques.It analyzes job descriptions, company
+                            information, and suspicious patterns to identify
+                            fraudulent listings with high accuracy.</p>
+                        <p>The system provides real-time analysis, helping users quickly determine whether a job is
+                            genuine or fake. By focusing on key indicators and risk patterns, JobShield ensures safer
+                            job searching and prevents users from falling into scams.</p>
+                    </div>
+                    <div class="about-stats">
+                        <div class="stat-card">
+                            <h3>ML</h3>
+                            <p>Based Detection</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>98%</h3>
+                            <p>Detection Accuracy</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>NLP</h3>
+                            <p>Based Analysis</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="section services-section">
+            <div class="container">
+                <h2>Our Services</h2>
+                <p class="section-subtitle">Comprehensive job posting verification</p>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">🔍</div>
+                        <h3>Quick Analysis</h3>
+                        <p>Get instant results on whether a job posting is real or fake with our rapid-fire detection
+                            system.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">📊</div>
+                        <h3>Detailed Insights</h3>
+                        <p>Receive comprehensive analysis with confidence levels and key indicators that flag potential
+                            risks.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🛡️</div>
+                        <h3>Risk Assessment</h3>
+                        <p>Understand the specific red flags identified in each posting to make safer job application
+                            decisions.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">📱</div>
+                        <h3>Mobile Friendly</h3>
+                        <p>Access JobShield from any device with our fully responsive web application.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🔐</div>
+                        <h3>Secure & Private</h3>
+                        <p>Your data is protected with enterprise-grade security. No storage of personal information.
+                        </p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">⚡</div>
+                        <h3>User-Friendly Interface</h3>
+                        <p>Simple and intuitive interface that allows anyone to verify job postings easily without
+                            technical knowledge.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <!--<section id="testimonials" class="section testimonials-section">
+            <div class="container">
+                <h2>What Our Users Say</h2>
+                <p class="section-subtitle">Real stories from protected job seekers</p>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                        <p class="testimonial-text">"JobShield saved me from applying to a fake job posting. The
+                            analysis was accurate and helped me identify red flags I would have missed."</p>
+                        <p class="testimonial-author">- Sarah M., Software Engineer</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                        <p class="testimonial-text">"I wish I had known about JobShield earlier. It's a game-changer for
+                            job seekers who want to protect themselves from scams."</p>
+                        <p class="testimonial-author">- John D., Marketing Manager</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                        <p class="testimonial-text">"The confidence levels and key indicators provided by JobShield give
+                            me peace of mind when browsing job portals. Highly recommended!"</p>
+                        <p class="testimonial-author">- Priya K., Product Manager</p>
+                    </div>
+                </div>
+            </div>
+        </section>-->
+
+        <!-- Contact Section -->
+        <section id="contact" class="section contact-section">
+            <div class="container">
+                <h2>Get In Touch</h2>
+                <p class="section-subtitle">We'd love to hear from you</p>
+                <div class="contact-wrapper">
+                    <form class="contact-form" id="contact-form">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+                <div class="contact-info-simple">
+                    <p><strong>📧</strong> support@jobshield.com | <strong>📱</strong> +1 (800) 123-4567</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <span class="logo-icon">🛡️</span>
+                        <span class="logo-text">JobShield</span>
+                    </div>
+                    <p>Protecting job seekers from fraudulent postings worldwide.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <!-- <li><a href="#testimonials">Testimonials</a></li>-->
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Disclaimer</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <ul class="social-links">
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 JobShield. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+<script src="script.js"></script>
+
+</html>

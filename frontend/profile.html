@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - JobShield</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <!-- Logo -->
+            <div class="navbar-logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                <span class="logo-icon">🛡️</span>
+                <span class="logo-text">JobShield</span>
+            </div>
+
+            <!-- Navigation Links -->
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="index.html#about" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="index.html#services" class="nav-link">Services</a></li>
+                <li class="nav-item"><a href="index.html#contact" class="nav-link">Contact</a></li>
+                <li class="nav-item" id="auth-nav-item">
+                    <button type="button" class="nav-button" onclick="window.location.href='login.html'">Login</button>
+                </li>
+                <!-- Dark Mode Toggle in Menu (Mobile Only) -->
+                <li class="nav-item nav-toggle-item">
+                    <div class="dark-mode-toggle-menu">
+                        <input type="checkbox" id="darkmode-checkbox-menu" class="checkbox">
+                        <label for="darkmode-checkbox-menu" class="checkbox-label">
+                        </label>
+                    </div>
+                </li>
+            </ul>
+
+            <!-- Dark Mode Toggle -->
+            <div class="dark-mode-toggle">
+                <input type="checkbox" id="darkmode-checkbox" class="checkbox">
+                <label for="darkmode-checkbox" class="checkbox-label">
+                    <span class="icon light-icon">☀️</span>
+                    <span class="icon dark-icon">🌙</span>
+                </label>
+            </div>
+
+            <!-- Hamburger Menu Button -->
+            <div class="hamburger-menu" id="hamburger-menu">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Profile Section -->
+        <section class="profile-section">
+            <div class="profile-container">
+                <!-- Profile Header -->
+                <div class="profile-header">
+                    <div class="profile-avatar">👤</div>
+                    <div class="profile-info">
+                        <h1 id="profileName">User Name</h1>
+                        <p id="profileEmail">user@example.com</p>
+                    </div>
+                </div>
+
+                <!-- Profile Stats -->
+                <div class="profile-stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="statsAnalyzed">0</div>
+                        <div class="stat-label">Postings Analyzed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="statsFake">0</div>
+                        <div class="stat-label">Fake Detected</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="statsReal">0</div>
+                        <div class="stat-label">Real Postings</div>
+                    </div>
+                </div>
+
+                <!-- Recent Analyses -->
+                <div class="recent-section">
+                    <h2>Recent Analyzed Postings</h2>
+                    <div id="recentAnalyses" class="analyses-list">
+                        <div class="analyses-loading">Loading your analyses...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Message Notification -->
+        <div id="message" class="message-notification"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <span class="logo-icon">🛡️</span>
+                        <span class="logo-text">JobShield</span>
+                    </div>
+                    <p>Protecting job seekers from fraudulent postings worldwide.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                        <li><a href="index.html#services">Services</a></li>
+                        <li><a href="index.html#testimonials">Testimonials</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Disclaimer</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <ul class="social-links">
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 JobShield. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="profile.js"></script>
+</body>
+
+</html>
