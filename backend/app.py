@@ -1,3 +1,4 @@
+# this project detects fake job
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 from flask_pymongo import PyMongo
